@@ -42,7 +42,7 @@ Published as a **retained message** so new subscribers immediately receive the c
 
 ### Agent Thoughts
 
-Published sequentially as the agent reasons. Thoughts sharing the same `sessionId` belong to a single reasoning cycle and are ordered by `sequenceNumber`.
+Published as the agent reasons. Each message contains the agent's current thought text.
 
 | Topic | Schema | Description |
 |-------|--------|-------------|
@@ -85,7 +85,7 @@ proveit-cesmii/
   agent-thought/
     AgentThoughtV1.schema.json      -- JSON Schema for agent reasoning steps
     AgentThoughtV1.jsonld            -- JSON-LD semantic profile
-    examples.json                    -- Example payloads (multi-step chains)
+    examples.json                    -- Example payloads
   andon-alert/
     AndonAlertV1.schema.json        -- JSON Schema for andon alerts
     AndonAlertV1.jsonld              -- JSON-LD semantic profile
@@ -118,16 +118,8 @@ Published to `Enterprise B/tulip/Site1/Agents/Liquid Process Optimizer/Thoughts`
 {
   "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
   "agentName": "Liquid Process Optimizer",
-  "thoughtId": "b1a2c3d4-1111-4000-a000-000000000004",
-  "sessionId": "e7f8a9b0-2222-4000-b000-000000000001",
-  "sequenceNumber": 4,
-  "content": "Recommending immediate transfer of Vat04 batch to Tank03. Confidence: 0.95. This eliminates the blocked state and avoids a 45+ minute wait for Tank01 CIP completion.",
-  "category": "Recommendation",
-  "relatedAssets": [
-    "Enterprise B/Site1/liquidprocessing/mixroom01/vat04",
-    "Enterprise B/Site1/liquidprocessing/tankstorage01/tank03"
-  ],
-  "timestamp": "2026-02-18T14:50:06.000Z"
+  "content": "Vat04 has transitioned to Blocked state. Tank03 is in Idle state with sufficient capacity. Recommending immediate transfer of Vat04 batch to Tank03 to eliminate the blocked state and avoid a 45+ minute wait for Tank01 CIP completion.",
+  "timestamp": "2026-02-18T14:50:02.000Z"
 }
 ```
 
@@ -214,8 +206,8 @@ The JSON-LD profiles map each field to a standard OPC UA data type. This table d
 | OPC UA Type | Node ID | Usage in These Profiles |
 |-------------|---------|------------------------|
 | Boolean | `i=1` | -- |
-| Int32 | `i=6` | `sequenceNumber` |
-| String | `i=12` | `agentName`, `status`, `thoughtId`, `sessionId`, `content`, `category`, `alertId`, `reason`, `correctiveAction`, `comments`, `reportedBy`, `station` |
+| Int32 | `i=6` | -- |
+| String | `i=12` | `agentName`, `status`, `content`, `alertId`, `reason`, `correctiveAction`, `comments`, `reportedBy`, `station` |
 | DateTime | `i=13` | -- |
 | UtcTime | `i=294` | `timestamp`, `lastTransitionTime`, `startTime` |
 

@@ -13,29 +13,9 @@
       "@id": "AgentThoughtV1:agentName",
       "@type": "opc:i=12"
     },
-    "thoughtId": {
-      "@id": "AgentThoughtV1:thoughtId",
-      "@type": "opc:i=12"
-    },
-    "sessionId": {
-      "@id": "AgentThoughtV1:sessionId",
-      "@type": "opc:i=12"
-    },
-    "sequenceNumber": {
-      "@id": "AgentThoughtV1:sequenceNumber",
-      "@type": "opc:i=6"
-    },
     "content": {
       "@id": "AgentThoughtV1:content",
       "@type": "opc:i=12"
-    },
-    "category": {
-      "@id": "AgentThoughtV1:category",
-      "@type": "opc:i=12"
-    },
-    "relatedAssets": {
-      "@id": "AgentThoughtV1:relatedAssets",
-      "@container": "@list"
     },
     "timestamp": {
       "@id": "AgentThoughtV1:timestamp",
@@ -46,7 +26,7 @@
   "profileDefinition": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.jsonld",
   "cesmii:nodeId": "tulip:agent-thought/AgentThoughtV1",
   "cesmii:version": "1.0.0",
-  "cesmii:description": "A single reasoning step from an AI agent analyzing manufacturing data. Thoughts are published sequentially, grouped by sessionId, enabling real-time observability of the agent's chain-of-thought.",
+  "cesmii:description": "A reasoning output from an AI agent analyzing manufacturing data. Published in real time as agents generate thoughts.",
   "cesmii:attributes": [
     {
       "cesmii:browseName": "agentName",
@@ -56,47 +36,11 @@
       "cesmii:valueRank": -1
     },
     {
-      "cesmii:browseName": "thoughtId",
-      "cesmii:displayName": "Thought ID",
-      "cesmii:description": "Unique identifier for this individual thought (UUID)",
-      "cesmii:dataType": "opc:i=12",
-      "cesmii:valueRank": -1
-    },
-    {
-      "cesmii:browseName": "sessionId",
-      "cesmii:displayName": "Session ID",
-      "cesmii:description": "Groups all thoughts from a single reasoning cycle (UUID)",
-      "cesmii:dataType": "opc:i=12",
-      "cesmii:valueRank": -1
-    },
-    {
-      "cesmii:browseName": "sequenceNumber",
-      "cesmii:displayName": "Sequence Number",
-      "cesmii:description": "1-based ordering within the session",
-      "cesmii:dataType": "opc:i=6",
-      "cesmii:valueRank": -1
-    },
-    {
       "cesmii:browseName": "content",
       "cesmii:displayName": "Content",
-      "cesmii:description": "The agent's reasoning text for this step",
+      "cesmii:description": "The agent's reasoning text",
       "cesmii:dataType": "opc:i=12",
       "cesmii:valueRank": -1
-    },
-    {
-      "cesmii:browseName": "category",
-      "cesmii:displayName": "Category",
-      "cesmii:description": "Nature of this thought: Observation, Analysis, Recommendation, or Action",
-      "cesmii:dataType": "opc:i=12",
-      "cesmii:valueRank": -1
-    },
-    {
-      "cesmii:browseName": "relatedAssets",
-      "cesmii:displayName": "Related Assets",
-      "cesmii:description": "UNS topic paths of referenced assets",
-      "cesmii:dataType": "opc:i=12",
-      "cesmii:valueRank": 1,
-      "cesmii:arrayDimensions": [0]
     },
     {
       "cesmii:browseName": "timestamp",

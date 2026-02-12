@@ -1,154 +1,37 @@
 [
   {
-    "$comment": "Liquid Process Optimizer -- 4-step reasoning chain triggered by vat04 entering Blocked state",
+    "$comment": "Liquid Process Optimizer -- reasoning about vat transfer optimization",
     "topic": "Enterprise B/tulip/Site1/Agents/Liquid Process Optimizer/Thoughts",
     "thoughts": [
       {
         "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
         "agentName": "Liquid Process Optimizer",
-        "thoughtId": "b1a2c3d4-1111-4000-a000-000000000001",
-        "sessionId": "e7f8a9b0-2222-4000-b000-000000000001",
-        "sequenceNumber": 1,
-        "content": "Vat04 has transitioned to Blocked state. Current batch is Orange Soda Mix (WO-L01-0765) at 10,474 kg of 13,000 kg target. The vat cannot transfer downstream. Initiating analysis of storage tank availability.",
-        "category": "Observation",
-        "relatedAssets": [
-          "Enterprise B/Site1/liquidprocessing/mixroom01/vat04"
-        ],
+        "content": "Vat04 has transitioned to Blocked state. Current batch is Orange Soda Mix (WO-L01-0765) at 10,474 kg of 13,000 kg target. Tank03 is in Idle state with sufficient capacity. Recommending immediate transfer of Vat04 batch to Tank03 to eliminate the blocked state and avoid a 45+ minute wait for Tank01 CIP completion.",
         "timestamp": "2026-02-18T14:50:02.000Z"
-      },
-      {
-        "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
-        "agentName": "Liquid Process Optimizer",
-        "thoughtId": "b1a2c3d4-1111-4000-a000-000000000002",
-        "sessionId": "e7f8a9b0-2222-4000-b000-000000000001",
-        "sequenceNumber": 2,
-        "content": "Tank01 is in CIP (Clean-In-Place) state with an estimated 45 minutes remaining. Tank02 is currently Running at 8,500 kg and draining to FillingLine01 at approximately 120 kg/min -- estimated 71 minutes until capacity is available.",
-        "category": "Analysis",
-        "relatedAssets": [
-          "Enterprise B/Site1/liquidprocessing/tankstorage01/tank01",
-          "Enterprise B/Site1/liquidprocessing/tankstorage01/tank02"
-        ],
-        "timestamp": "2026-02-18T14:50:04.000Z"
-      },
-      {
-        "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
-        "agentName": "Liquid Process Optimizer",
-        "thoughtId": "b1a2c3d4-1111-4000-a000-000000000003",
-        "sessionId": "e7f8a9b0-2222-4000-b000-000000000001",
-        "sequenceNumber": 3,
-        "content": "Tank03 is in Idle state with sufficient capacity for the remaining 2,526 kg from Vat04. This is the optimal transfer target -- no wait time required.",
-        "category": "Analysis",
-        "relatedAssets": [
-          "Enterprise B/Site1/liquidprocessing/tankstorage01/tank03"
-        ],
-        "timestamp": "2026-02-18T14:50:05.000Z"
-      },
-      {
-        "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
-        "agentName": "Liquid Process Optimizer",
-        "thoughtId": "b1a2c3d4-1111-4000-a000-000000000004",
-        "sessionId": "e7f8a9b0-2222-4000-b000-000000000001",
-        "sequenceNumber": 4,
-        "content": "Recommending immediate transfer of Vat04 batch to Tank03. Confidence: 0.95. This eliminates the blocked state and avoids a 45+ minute wait for Tank01 CIP completion.",
-        "category": "Recommendation",
-        "relatedAssets": [
-          "Enterprise B/Site1/liquidprocessing/mixroom01/vat04",
-          "Enterprise B/Site1/liquidprocessing/tankstorage01/tank03"
-        ],
-        "timestamp": "2026-02-18T14:50:06.000Z"
       }
     ]
   },
   {
-    "$comment": "Production Analyst -- 3-step analysis of shift performance for Site1",
+    "$comment": "Production Analyst -- shift performance analysis",
     "topic": "Enterprise B/tulip/Site1/Agents/Production Analyst/Thoughts",
     "thoughts": [
       {
         "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
         "agentName": "Production Analyst",
-        "thoughtId": "c2b3d4e5-3333-4000-a000-000000000001",
-        "sessionId": "f8a9b0c1-4444-4000-b000-000000000001",
-        "sequenceNumber": 1,
-        "content": "Shift performance review triggered. FillingLine01 availability is at 82.6% while FillingLine02 is at 94.1%. The 11.5 percentage point gap indicates FillingLine01 has a disproportionate amount of downtime this shift.",
-        "category": "Observation",
-        "relatedAssets": [
-          "Enterprise B/Site1/fillerproduction/fillingline01",
-          "Enterprise B/Site1/fillerproduction/fillingline02"
-        ],
+        "content": "FillingLine01 availability is at 82.6% while FillingLine02 is at 94.1%. The caploader on FillingLine01 is currently in Stopped state, accumulating 1,550 seconds of planned downtime. Recommend investigating the caploader stoppage and consider scheduling preventive maintenance during the next planned changeover.",
         "timestamp": "2026-02-18T15:00:02.000Z"
-      },
-      {
-        "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
-        "agentName": "Production Analyst",
-        "thoughtId": "c2b3d4e5-3333-4000-a000-000000000002",
-        "sessionId": "f8a9b0c1-4444-4000-b000-000000000001",
-        "sequenceNumber": 2,
-        "content": "FillingLine01 has accumulated 1,550 seconds of planned downtime and 0 seconds of unplanned downtime. The caploader on FillingLine01 is currently in Stopped state, which appears to be the primary constraint. Filler and washer are both Running.",
-        "category": "Analysis",
-        "relatedAssets": [
-          "Enterprise B/Site1/fillerproduction/fillingline01/filler",
-          "Enterprise B/Site1/fillerproduction/fillingline01/caploader",
-          "Enterprise B/Site1/fillerproduction/fillingline01/washer"
-        ],
-        "timestamp": "2026-02-18T15:00:05.000Z"
-      },
-      {
-        "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
-        "agentName": "Production Analyst",
-        "thoughtId": "c2b3d4e5-3333-4000-a000-000000000003",
-        "sessionId": "f8a9b0c1-4444-4000-b000-000000000001",
-        "sequenceNumber": 3,
-        "content": "Recommend investigating the caploader stoppage on FillingLine01. If this is a recurring issue, consider scheduling preventive maintenance during the next planned changeover to recover the 11.5% availability gap.",
-        "category": "Recommendation",
-        "relatedAssets": [
-          "Enterprise B/Site1/fillerproduction/fillingline01/caploader"
-        ],
-        "timestamp": "2026-02-18T15:00:07.000Z"
       }
     ]
   },
   {
-    "$comment": "Andon Troubleshooting -- 3-step analysis of a bottle jam andon",
+    "$comment": "Andon Troubleshooting -- analyzing a bottle jam event",
     "topic": "Enterprise B/tulip/Site1/Agents/Andon Troubleshooting/Thoughts",
     "thoughts": [
       {
         "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
         "agentName": "Andon Troubleshooting",
-        "thoughtId": "d3c4e5f6-5555-4000-a000-000000000001",
-        "sessionId": "a9b0c1d2-6666-4000-b000-000000000001",
-        "sequenceNumber": 1,
-        "content": "Andon triggered at FillingLine02 labeler station. Operator reported a bottle jam. Current line state is Stopped. Retrieving recent process data and downtime history for this station.",
-        "category": "Observation",
-        "relatedAssets": [
-          "Enterprise B/Site1/packaging/labelerline02/labeler"
-        ],
+        "content": "Andon triggered at FillingLine02 labeler station -- third bottle jam in 4 hours (previous at 10:15 and 12:48). Pattern is consistent with labeler infeed guide wear. Clear the jam and inspect the guide for wear or misalignment. Replace before restarting if visible wear is found. Escalate to maintenance if the jam recurs within the next hour.",
         "timestamp": "2026-02-18T14:32:02.000Z"
-      },
-      {
-        "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
-        "agentName": "Andon Troubleshooting",
-        "thoughtId": "d3c4e5f6-5555-4000-a000-000000000002",
-        "sessionId": "a9b0c1d2-6666-4000-b000-000000000001",
-        "sequenceNumber": 2,
-        "content": "This is the third bottle jam at this station in the past 4 hours. Previous jams occurred at 10:15 and 12:48. The labeler infeed guide may be misaligned -- this pattern is consistent with guide wear on high-speed labeling equipment.",
-        "category": "Analysis",
-        "relatedAssets": [
-          "Enterprise B/Site1/packaging/labelerline02/labeler"
-        ],
-        "timestamp": "2026-02-18T14:32:04.000Z"
-      },
-      {
-        "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
-        "agentName": "Andon Troubleshooting",
-        "thoughtId": "d3c4e5f6-5555-4000-a000-000000000003",
-        "sessionId": "a9b0c1d2-6666-4000-b000-000000000001",
-        "sequenceNumber": 3,
-        "content": "Publishing corrective action: Clear the jam and inspect the labeler infeed guide for wear or misalignment. If the guide shows visible wear, replace it before restarting the line. Escalate to maintenance if the jam recurs within the next hour.",
-        "category": "Action",
-        "relatedAssets": [
-          "Enterprise B/Site1/packaging/labelerline02/labeler"
-        ],
-        "timestamp": "2026-02-18T14:32:06.000Z"
       }
     ]
   }
