@@ -23,8 +23,8 @@
     },
     "alertId": {
       "type": "string",
-      "format": "uuid",
-      "description": "Universally unique identifier for this andon alert. Persists across status updates so consumers can track the full lifecycle of a single event."
+      "pattern": "^ANDON[0-9]+$",
+      "description": "Unique identifier for this andon alert in the format ANDON followed by a numeric value (e.g., ANDON54735). Persists across status updates so consumers can track the full lifecycle of a single event."
     },
     "status": {
       "type": "string",

@@ -2,7 +2,7 @@
   {
     "$comment": "Active andon -- bottle jam at labeler, AI has provided corrective action",
     "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1.schema.json",
-    "alertId": "a1b2c3d4-7777-4000-a000-000000000001",
+    "alertId": "ANDON54735",
     "status": "Active",
     "reason": "Bottle jam at labeler infeed",
     "correctiveAction": "Clear the jam and inspect the labeler infeed guide for wear or misalignment. This is the third occurrence in 4 hours -- if the guide shows visible wear, replace it before restarting the line. Escalate to maintenance if the jam recurs within the next hour.",
@@ -15,7 +15,7 @@
   {
     "$comment": "Acknowledged andon -- operator has seen the alert and is working on it",
     "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1.schema.json",
-    "alertId": "a1b2c3d4-7777-4000-a000-000000000001",
+    "alertId": "ANDON54735",
     "status": "Acknowledged",
     "reason": "Bottle jam at labeler infeed",
     "correctiveAction": "Clear the jam and inspect the labeler infeed guide for wear or misalignment. This is the third occurrence in 4 hours -- if the guide shows visible wear, replace it before restarting the line. Escalate to maintenance if the jam recurs within the next hour.",
@@ -28,7 +28,7 @@
   {
     "$comment": "Resolved andon -- issue corrected, line restarted",
     "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1.schema.json",
-    "alertId": "a1b2c3d4-7777-4000-a000-000000000001",
+    "alertId": "ANDON54735",
     "status": "Resolved",
     "reason": "Bottle jam at labeler infeed",
     "correctiveAction": "Clear the jam and inspect the labeler infeed guide for wear or misalignment. This is the third occurrence in 4 hours -- if the guide shows visible wear, replace it before restarting the line. Escalate to maintenance if the jam recurs within the next hour.",
@@ -41,7 +41,7 @@
   {
     "$comment": "Active andon -- filler pressure anomaly detected by automated monitoring",
     "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1.schema.json",
-    "alertId": "b2c3d4e5-8888-4000-a000-000000000002",
+    "alertId": "ANDON81204",
     "status": "Active",
     "reason": "Filler head pressure outside normal operating range (42 PSI, expected 35-40 PSI)",
     "correctiveAction": "Check the CO2 regulator on FillingLine01 filler. Pressure is 2 PSI above the upper threshold and trending upward. Reduce regulator setpoint to 37 PSI and monitor for 5 minutes. If pressure does not stabilize, inspect the regulator diaphragm for damage.",
@@ -54,7 +54,7 @@
   {
     "$comment": "Active andon -- vat temperature deviation during mixing",
     "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1.schema.json",
-    "alertId": "c3d4e5f6-9999-4000-a000-000000000003",
+    "alertId": "ANDON29417",
     "status": "Active",
     "reason": "Vat02 temperature at 72.3C, exceeds max spec of 70C for Cola Mix batch",
     "correctiveAction": "Reduce heating setpoint on Vat02 to 65C and engage cooling jacket. Current batch WO-L01-0780 (Cola Mix) has a max process temperature of 70C. Monitor temperature for 10 minutes -- if it does not return to range, pause the batch and notify the process engineer.",

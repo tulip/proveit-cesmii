@@ -130,7 +130,7 @@ Published to `Enterprise B/tulip/Site1/Alerts/Andon`:
 ```json
 {
   "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1.schema.json",
-  "alertId": "a1b2c3d4-7777-4000-a000-000000000001",
+  "alertId": "ANDON54735",
   "status": "Active",
   "reason": "Bottle jam at labeler infeed",
   "correctiveAction": "Clear the jam and inspect the labeler infeed guide for wear or misalignment. This is the third occurrence in 4 hours -- if the guide shows visible wear, replace it before restarting the line.",
