@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.schema.json",
+  "title": "AI Agent Operational Status",
+  "description": "Defines the operational state of an AI agent monitoring and optimizing manufacturing processes within the Enterprise B Unified Namespace. Published as a retained message so subscribers always receive the current agent state on connection.",
+  "type": "object",
+  "required": [
+    "$namespace",
+    "agentName",
+    "status",
+    "timestamp"
+  ],
+  "properties": {
+    "$namespace": {
+      "type": "string",
+      "const": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.schema.json",
+      "description": "Pointer to the SM Profile schema that governs this payload. Consumers can retrieve this URI to discover the expected structure and semantics of the data."
+    },
+    "agentName": {
+      "type": "string",
+      "enum": [
+        "Andon Troubleshooting",
+        "Production Analyst",
+        "Liquid Process Optimizer"
+      ],
+      "description": "Human-readable identifier of the AI agent instance. Must match the agent name used in the MQTT topic path."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Thinking",
+        "Idle"
+      ],
+      "description": "Current operational state of the agent. 'Thinking' indicates the agent is actively processing data and generating analysis. 'Idle' indicates the agent is waiting for a trigger event."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp indicating when this status report was generated. Example: 2026-02-12T14:30:00.000Z"
+    },
+    "lastTransitionTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of the most recent status transition (e.g., Idle to Thinking). Allows consumers to calculate how long the agent has been in its current state."
+    }
+  },
+  "additionalProperties": false
+}

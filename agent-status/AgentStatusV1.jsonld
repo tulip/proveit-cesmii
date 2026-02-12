@@ -1,0 +1,64 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "opc": "http://opcfoundation.org/UA/",
+    "cesmii": "https://profiles.cesmii.org/",
+    "tulip": "https://github.com/tulip/proveit-cesmii/blob/main/",
+    "AgentStatusV1": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1#",
+    "profileDefinition": {
+      "@id": "cesmii:profileDefinition",
+      "@type": "@id"
+    },
+    "agentName": {
+      "@id": "AgentStatusV1:agentName",
+      "@type": "opc:i=12"
+    },
+    "status": {
+      "@id": "AgentStatusV1:status",
+      "@type": "opc:i=12"
+    },
+    "timestamp": {
+      "@id": "AgentStatusV1:timestamp",
+      "@type": "opc:i=294"
+    },
+    "lastTransitionTime": {
+      "@id": "AgentStatusV1:lastTransitionTime",
+      "@type": "opc:i=294"
+    }
+  },
+  "@type": "AgentStatusV1",
+  "profileDefinition": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.jsonld",
+  "cesmii:nodeId": "tulip:agent-status/AgentStatusV1",
+  "cesmii:version": "1.0.0",
+  "cesmii:description": "Operational status of an AI agent within a manufacturing UNS. Tracks whether the agent is actively reasoning (Thinking) or awaiting a trigger (Idle).",
+  "cesmii:attributes": [
+    {
+      "cesmii:browseName": "agentName",
+      "cesmii:displayName": "Agent Name",
+      "cesmii:description": "Human-readable identifier of the AI agent instance",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "status",
+      "cesmii:displayName": "Status",
+      "cesmii:description": "Current operational state: Thinking or Idle",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "timestamp",
+      "cesmii:displayName": "Timestamp",
+      "cesmii:description": "UTC timestamp of this status report",
+      "cesmii:dataType": "opc:i=294",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "lastTransitionTime",
+      "cesmii:displayName": "Last Transition Time",
+      "cesmii:description": "UTC timestamp of the most recent status change",
+      "cesmii:dataType": "opc:i=294",
+      "cesmii:valueRank": -1
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
+  "title": "AI Agent Thought",
+  "description": "Captures a single reasoning step from an AI agent analyzing manufacturing data. Thoughts are published sequentially as the agent works through a problem, allowing operators and other systems to observe the agent's chain-of-thought in real time. Thoughts within the same reasoning cycle share a sessionId and are ordered by sequenceNumber.",
+  "type": "object",
+  "required": [
+    "$namespace",
+    "agentName",
+    "thoughtId",
+    "sessionId",
+    "sequenceNumber",
+    "content",
+    "category",
+    "timestamp"
+  ],
+  "properties": {
+    "$namespace": {
+      "type": "string",
+      "const": "https://github.com/tulip/proveit-cesmii/blob/main/agent-thought/AgentThoughtV1.schema.json",
+      "description": "Pointer to the SM Profile schema that governs this payload. Consumers can retrieve this URI to discover the expected structure and semantics of the data."
+    },
+    "agentName": {
+      "type": "string",
+      "enum": [
+        "Andon Troubleshooting",
+        "Production Analyst",
+        "Liquid Process Optimizer"
+      ],
+      "description": "Human-readable identifier of the AI agent that produced this thought."
+    },
+    "thoughtId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Universally unique identifier for this individual thought. Allows deduplication and direct reference."
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Groups all thoughts from a single reasoning cycle. When an agent is triggered, it generates a new sessionId and publishes all thoughts in that cycle under this identifier."
+    },
+    "sequenceNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based ordering of this thought within its session. Consumers can reconstruct the full reasoning chain by sorting thoughts with the same sessionId by sequenceNumber."
+    },
+    "content": {
+      "type": "string",
+      "description": "The agent's reasoning text for this step. Should be human-readable and describe what the agent observed, analyzed, concluded, or recommended."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Observation",
+        "Analysis",
+        "Recommendation",
+        "Action"
+      ],
+      "description": "Classifies the nature of this thought. Observation: raw data or state noted. Analysis: interpretation or calculation. Recommendation: suggested action. Action: step taken by the agent (e.g., publishing an alert)."
+    },
+    "relatedAssets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "UNS topic paths of the assets this thought references. Enables consumers to correlate agent reasoning with specific equipment or process areas. Example: ['Enterprise B/Site1/liquidprocessing/mixroom01/vat04']"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp indicating when this thought was generated. Example: 2026-02-18T14:32:05.000Z"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "$comment": "Andon Troubleshooting agent actively analyzing a triggered andon event",
+    "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.schema.json",
+    "agentName": "Andon Troubleshooting",
+    "status": "Thinking",
+    "timestamp": "2026-02-18T14:32:05.000Z",
+    "lastTransitionTime": "2026-02-18T14:32:01.000Z"
+  },
+  {
+    "$comment": "Andon Troubleshooting agent idle, waiting for next andon event",
+    "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.schema.json",
+    "agentName": "Andon Troubleshooting",
+    "status": "Idle",
+    "timestamp": "2026-02-18T14:33:12.000Z",
+    "lastTransitionTime": "2026-02-18T14:33:10.000Z"
+  },
+  {
+    "$comment": "Production Analyst agent reasoning about shift performance metrics",
+    "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.schema.json",
+    "agentName": "Production Analyst",
+    "status": "Thinking",
+    "timestamp": "2026-02-18T15:00:00.000Z",
+    "lastTransitionTime": "2026-02-18T14:59:58.000Z"
+  },
+  {
+    "$comment": "Liquid Process Optimizer agent idle between optimization cycles",
+    "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.schema.json",
+    "agentName": "Liquid Process Optimizer",
+    "status": "Idle",
+    "timestamp": "2026-02-18T14:45:30.000Z",
+    "lastTransitionTime": "2026-02-18T14:44:15.000Z"
+  },
+  {
+    "$comment": "Liquid Process Optimizer agent triggered by vat state change to Blocked",
+    "$namespace": "https://github.com/tulip/proveit-cesmii/blob/main/agent-status/AgentStatusV1.schema.json",
+    "agentName": "Liquid Process Optimizer",
+    "status": "Thinking",
+    "timestamp": "2026-02-18T14:50:02.000Z",
+    "lastTransitionTime": "2026-02-18T14:50:00.000Z"
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "opc": "http://opcfoundation.org/UA/",
+    "cesmii": "https://profiles.cesmii.org/",
+    "tulip": "https://github.com/tulip/proveit-cesmii/blob/main/",
+    "AndonAlertV1": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1#",
+    "profileDefinition": {
+      "@id": "cesmii:profileDefinition",
+      "@type": "@id"
+    },
+    "alertId": {
+      "@id": "AndonAlertV1:alertId",
+      "@type": "opc:i=12"
+    },
+    "status": {
+      "@id": "AndonAlertV1:status",
+      "@type": "opc:i=12"
+    },
+    "reason": {
+      "@id": "AndonAlertV1:reason",
+      "@type": "opc:i=12"
+    },
+    "correctiveAction": {
+      "@id": "AndonAlertV1:correctiveAction",
+      "@type": "opc:i=12"
+    },
+    "comments": {
+      "@id": "AndonAlertV1:comments",
+      "@type": "opc:i=12"
+    },
+    "startTime": {
+      "@id": "AndonAlertV1:startTime",
+      "@type": "opc:i=294"
+    },
+    "reportedBy": {
+      "@id": "AndonAlertV1:reportedBy",
+      "@type": "opc:i=12"
+    },
+    "station": {
+      "@id": "AndonAlertV1:station",
+      "@type": "opc:i=12"
+    },
+    "timestamp": {
+      "@id": "AndonAlertV1:timestamp",
+      "@type": "opc:i=294"
+    }
+  },
+  "@type": "AndonAlertV1",
+  "profileDefinition": "https://github.com/tulip/proveit-cesmii/blob/main/andon-alert/AndonAlertV1.jsonld",
+  "cesmii:nodeId": "tulip:andon-alert/AndonAlertV1",
+  "cesmii:version": "1.0.0",
+  "cesmii:description": "An andon event enriched with AI-generated corrective actions. Captures the original event context and the Andon Troubleshooting agent's recommended resolution, tracking the alert through its Active, Acknowledged, and Resolved lifecycle states.",
+  "cesmii:attributes": [
+    {
+      "cesmii:browseName": "alertId",
+      "cesmii:displayName": "Alert ID",
+      "cesmii:description": "Unique identifier for this andon alert (UUID)",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "status",
+      "cesmii:displayName": "Status",
+      "cesmii:description": "Lifecycle state: Active, Acknowledged, or Resolved",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "reason",
+      "cesmii:displayName": "Reason",
+      "cesmii:description": "Why the andon was raised",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "correctiveAction",
+      "cesmii:displayName": "Corrective Action",
+      "cesmii:description": "AI-recommended corrective action from the Andon Troubleshooting agent",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "comments",
+      "cesmii:displayName": "Comments",
+      "cesmii:description": "Additional context or follow-up notes",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "startTime",
+      "cesmii:displayName": "Start Time",
+      "cesmii:description": "UTC timestamp of when the andon event was originally raised",
+      "cesmii:dataType": "opc:i=294",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "reportedBy",
+      "cesmii:displayName": "Reported By",
+      "cesmii:description": "Who or what reported the andon event",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "station",
+      "cesmii:displayName": "Station",
+      "cesmii:description": "Station, line, or area where the andon occurred",
+      "cesmii:dataType": "opc:i=12",
+      "cesmii:valueRank": -1
+    },
+    {
+      "cesmii:browseName": "timestamp",
+      "cesmii:displayName": "Timestamp",
+      "cesmii:description": "UTC timestamp of this message publication",
+      "cesmii:dataType": "opc:i=294",
+      "cesmii:valueRank": -1
+    }
+  ]
+}
